@@ -1,0 +1,28 @@
+import type { BgId, CharacterDef, CharId, TargetId } from "./types";
+
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
+export const ART = {
+  portrait: {
+    xingzhou: asset("assets/characters/generated/evan-hayes.png"),
+    luzhao: asset("assets/characters/generated/oliver-bennett.png"),
+    jiangyan: asset("assets/characters/generated/adrian-laurent.png"),
+    jitang: asset("assets/characters/generated/theodore-ashford.png"),
+  } satisfies Record<CharId, string>,
+  title: asset("assets/cover/before-cover.png"),
+  bg: {
+    record: "/manus-storage/async-images/dAIKHMbbSIUb4Smyv1u5Fi/image-3.webp", seawall: "/manus-storage/async-images/dAIKHMbbSIUb4Smyv1u5Fi/image-2.webp", hall: "/manus-storage/async-images/dAIKHMbbSIUb4Smyv1u5Fi/image-3.webp", workshop: "/manus-storage/async-images/dAIKHMbbSIUb4Smyv1u5Fi/image-4.webp", radio: "/manus-storage/async-images/dAIKHMbbSIUb4Smyv1u5Fi/image-5.webp", rain: "/manus-storage/async-images/f8geTEGK120Xd3GM0zP59e/image-1.webp", apartment: "/manus-storage/async-images/f8geTEGK120Xd3GM0zP59e/image-2.webp", stage: "/manus-storage/async-images/f8geTEGK120Xd3GM0zP59e/image-3.webp", dawn: "/manus-storage/async-images/e9b1Yt1fW0sUAeyd3vY79G/image-1.webp",
+  } satisfies Record<BgId, string>,
+} as const;
+export const BG_LABEL: Record<BgId, string> = { record: "倫敦大學校園", seawall: "泰晤士河畔", hall: "音樂廳後台", workshop: "設計工作室", radio: "排練室", rain: "倫敦雨巷", apartment: "Evan 的公寓", stage: "Greyhaven 小劇場", dawn: "Greyhaven 海岸" };
+
+const rel = (withId: CharId, text: string) => ({ with: withId, text });
+export const CHARACTERS: Record<CharId, CharacterDef> = {
+  xingzhou: { id: "xingzhou", name: "Evan Hayes", reading: "EVAN HAYES", age: 22, job: "海飛絲大學設計系大三學生", height: "173 cm", color: "#597786", portrait: ART.portrait.xingzhou, tagline: "我想做出讓人留下來的作品，也想學會留下自己。", personality: "固定身分的設計系學生；玩家以選項塑造他的語氣與關係方式。", background: "Evan 在倫敦讀設計，善於觀察細節，面對親密關係卻總保留一步。童年在 Greyhaven 的約定被他擱置多年。", values: "作品要留下人的重量，選擇要由自己承擔。", love: "不把愛當成虧欠，也不把別人當成修補自己的工具。", speech: "可溫柔、冷靜或曖昧，但每一種都必須對自己的話負責。", secrets: [{ key: "xz_identity", label: "設計系大三", text: "Evan Hayes，22 歲，海飛絲大學設計系大三。" }, { key: "sea_memory", label: "海岸照片", text: "一張參考照片讓 Evan 對 Greyhaven 的老樹產生熟悉感。" }], relations: [rel("luzhao", "Oliver 象徵一個仍能共同建立的未來。"), rel("jiangyan", "Adrian 讓 Evan 重新面對沒有完成的愛。"), rel("jitang", "Theodore 把童年與一個沒有履行的承諾帶回來。")] },
+  luzhao: { id: "luzhao", name: "Oliver Bennett", reading: "OLIVER BENNETT", age: 20, job: "海飛絲大學金融系大一學生", height: "178 cm", color: "#648B72", portrait: ART.portrait.luzhao, tagline: "我想和你走在同一條路上，不是追著你的背影。", personality: "真誠、純情、容易害羞，也容易因為太在乎而落淚。", background: "Oliver 高中時在咖啡廳遇見 Evan，為了進同一所大學復讀一年。他正在學習，付出不會自動換來對方的愛。", values: "喜歡一個人，也要保留對方自由選擇的權利。", love: "直接而認真，從追逐走向並肩。", speech: "緊張時結巴，鼓起勇氣時反而說得最直白。", secrets: [{ key: "oliver_meeting", label: "咖啡廳的一眼", text: "他記得高中時在咖啡廳見過 Evan。" }, { key: "oliver_repeat", label: "復讀的一年", text: "復讀是 Oliver 自己的決定，不是 Evan 必須償還的代價。" }], relations: [rel("xingzhou", "他喜歡 Evan，卻不想把喜歡變成壓力。"), rel("jiangyan", "Adrian 的尖銳讓他學會替自己說話。"), rel("jitang", "他不信任 Theodore 的客氣，卻逐漸看見對方的努力。"),], stages: [{ min: 0, label: "學弟", text: "他小心翼翼地靠近。" }, { min: 45, label: "坦白", text: "他開始把真心說出口。" }, { min: 70, label: "並肩", text: "他不再用追逐證明愛。" }] },
+  jiangyan: { id: "jiangyan", name: "Adrian Laurent", reading: "ADRIAN LAURENT", age: 25, job: "天才小提琴家・國際巡演音樂家", height: "185 cm", color: "#8B6574", portrait: ART.portrait.jiangyan, tagline: "我離開你，不代表我有資格替你決定未來。", personality: "傲嬌、偏執、毒舌，尖銳是他掩飾恐懼的方式。", background: "Adrian 曾是 Evan 的前任。當年他以為離開是保護，實際上剝奪了 Evan 一起承擔的選擇。", values: "精準的音樂不能掩蓋不精準的道歉。", love: "想重新開始，先學會不替對方決定。", speech: "短句、反問與冷笑之下，偶爾會露出最直接的脆弱。", secrets: [{ key: "adrian_ex", label: "前任", text: "Adrian 曾與 Evan 交往，後來不告而別。" }, { key: "tide_score", label: "《潮聲》", text: "他在分開後寫下未完成的曲子，最後決定不再把完成寄託在 Evan 的原諒上。" }], relations: [rel("xingzhou", "前任。傷害與感情都需要重新命名。"), rel("luzhao", "Oliver 的直率讓他不能只靠毒舌逃避。"), rel("jitang", "Theodore 見過他的逃跑，因此彼此都不輕易相信對方。"),], stages: [{ min: 0, label: "重逢", text: "熟悉的人站在陌生的位置。" }, { min: 45, label: "道歉", text: "他開始承認自己做錯了。" }, { min: 70, label: "重新開始", text: "他願意一起商量，而不是獨自離開。" }] },
+  jitang: { id: "jitang", name: "Theodore Ashford", reading: "THEODORE ASHFORD", age: 24, job: "Ashford 家族繼承人・海岸修復計畫負責人", height: "187 cm", color: "#86649A", portrait: ART.portrait.jitang, tagline: "我不能要求你的原諒，只能學會承擔我做過的事。", personality: "優雅從容，內心長年背著愧疚與家族壓力。", background: "Theodore 是 Evan 十二歲時的朋友。當 Evan 遭受霸凌時，他因害怕父親與家族後果而袖手旁觀，兩人因此失聯。", values: "資源不能取代勇氣，道歉也不能換取愛情。", love: "從保護與補償走向尊重 Evan 的自由。", speech: "禮貌精準，真正坦白時會放下所有修飾。", secrets: [{ key: "theodore_childhood", label: "老樹與鐵盒", text: "他與 Evan 曾在 Greyhaven 老樹下留下兩張願望。" }, { key: "theodore_failure", label: "沒有伸出的手", text: "他承認自己當年看見霸凌，卻沒有站出來。" }], relations: [rel("xingzhou", "童年好友，也是他不能用補償換回的人。"), rel("luzhao", "Oliver 不接受他的客套，迫使他更直接。"), rel("jiangyan", "兩人都曾用離開逃避責任，因此互相看得很清楚。"),], stages: [{ min: 0, label: "試探", text: "他用禮貌藏起童年的秘密。" }, { min: 45, label: "承擔", text: "他承認解釋不是免責。" }, { min: 70, label: "尊重", text: "他終於把選擇交還給 Evan。" }] },
+};
+export const TARGETS: TargetId[] = ["jitang", "luzhao", "jiangyan"];
+export const TARGET_META: Record<TargetId, { name: string; color: string; routeTitle: string }> = { jitang: { name: "Theodore Ashford", color: "#86649A", routeTitle: "童年" }, luzhao: { name: "Oliver Bennett", color: "#648B72", routeTitle: "未來" }, jiangyan: { name: "Adrian Laurent", color: "#8B6574", routeTitle: "遺憾" } };
+export function affectionStage(id: TargetId, value: number) { const stages = CHARACTERS[id].stages ?? []; let current = stages[0]; for (const s of stages) if (value >= s.min) current = s; return current ?? { min: 0, label: "陌生", text: "" }; }
